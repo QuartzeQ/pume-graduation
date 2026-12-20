@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#053B30">
+<title>สุขสันต์วันรับปริญญา</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/kanit-thai-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Kanit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/kanit-thai-500-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/kanit-thai-600-normal.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-style:italic;font-weight:800;font-display:swap;src:url(fonts/kanit-thai-800-italic.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:Kanit;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/kanit-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+@font-face{font-family:Kanit;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/kanit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+@font-face{font-family:Kanit;font-style:italic;font-weight:800;font-display:swap;src:url(fonts/kanit-latin-800-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-200B,U+200E-206F,U+20AC,U+2122}
+
+:root {
+  --ink: #053B30;
+  --gold: #FFD24A;
+  --holo: linear-gradient(115deg, #FFB3DC, #FFEFA0, #A4F2CF, #A6D8FF, #D3B8FF, #FFB3DC, #FFEFA0, #A4F2CF);
+  --vh: 1vh;
+}
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
+* { box-sizing: border-box; }
+html { background: var(--ink); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Kanit, sans-serif; font-weight: 500; color: #FFF; }
+h1, p { margin: 0; }
+button, input { font: inherit; }
+button { border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
+.emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; font-weight: 400; }
+
+/* One stage holds both screens, so the background never cuts */
+.stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100 * var(--vh)); display: grid;
+  background: radial-gradient(circle, #0F6B55 22%, #0F6B5500 24%) 0 0 / 14px 14px, radial-gradient(circle at 50% 40%, #0E7A60, #053B30 75%);
+}
+.rays { position: absolute; left: 50%; top: 42%; z-index: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; opacity: .6; pointer-events: none; }
+.rays div { height: 100%; animation: shine 2.6s ease-in-out infinite alternate; }
+.rays i {
+  display: block; height: 100%; animation: spin 36s linear infinite; will-change: transform;
+  background: repeating-conic-gradient(#FFD24A00 0deg, #FFD24A .7deg 7.6deg, #FFD24A00 8.3deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 15%, #0000 62%); mask: radial-gradient(circle, #000 15%, #0000 62%);
+}
+.glow {
+  position: absolute; z-index: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle, #FFF, #FFF3B0 25%, #FFD24A00 68%);
+}
+.screen {
+  grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: calc(2.5 * var(--vh)) 20px max(calc(2.5 * var(--vh)), env(safe-area-inset-bottom));
+}
+.ask { position: relative; z-index: 3; gap: calc(2.4 * var(--vh)); }
+.wish { position: relative; z-index: 2; gap: calc(2 * var(--vh)); visibility: hidden; }
+.is-open .wish { visibility: visible; }
+.is-open .ask { pointer-events: none; }
+.is-done .ask { display: none; }
+
+.pack { flex: none; height: calc(43 * var(--vh)); max-width: 80vw; overflow: visible; transform: rotate(-5deg); animation: bob 2.8s ease-in-out infinite; will-change: transform; }
+.lid { transform-box: view-box; transform-origin: 120px 30px; }
+@keyframes bob { 0%, 100% { transform: translateY(9px) rotate(-5deg) scale(.96); } 50% { transform: translateY(-11px) rotate(-2deg) scale(1.05); } }
+@keyframes shine { from { opacity: .6; transform: scale(.92); } to { opacity: 1; transform: scale(1.14); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ask h1 { font-style: italic; font-weight: 800; font-size: min(10.6vw, calc(6.6 * var(--vh)), 54px); line-height: 1.35; }
+form { width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+input { width: 100%; height: 56px; padding: 0 20px; border: 3px solid var(--gold); border-radius: 8px; background: #FFF; color: var(--ink); font-size: 20px; text-align: center; -webkit-appearance: none; appearance: none; }
+input::placeholder { color: #5B7A72; opacity: 1; }
+.go { height: 56px; border-radius: 8px; background: var(--gold); color: var(--ink); font-style: italic; font-weight: 800; font-size: 22px; }
+.hint { min-height: 24px; font-size: 16px; line-height: 24px; }
+
+.mover { position: relative; width: 100%; max-width: 350px; perspective: 1100px; touch-action: pan-y; will-change: transform; }
+.card { display: grid; transform-style: preserve-3d; transform: rotateY(0deg); }
+.face { grid-area: 1 / 1; min-width: 0; border-radius: 20px; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.front { padding: 11px; background: var(--holo); background-size: 260% 260%; background-position: var(--sx, 50%) var(--sy, 50%); box-shadow: 0 18px 40px rgba(0, 20, 15, .55); transform: rotateY(0deg); }
+.back { transform: rotateY(180deg); border: 11px solid var(--gold); background: repeating-linear-gradient(45deg, #0A5242 0 12px, #0E7A60 12px 24px); display: grid; place-items: center; }
+.back svg { width: 62%; }
+.inner { height: 100%; padding: calc(1.8 * var(--vh)) 14px calc(1.6 * var(--vh)); border: 3px solid var(--ink); border-radius: 11px; background: #FFF; color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: calc(1.5 * var(--vh)); }
+.inner h1 { max-width: 100%; font-style: italic; font-weight: 800; font-size: min(7.3vw, calc(5 * var(--vh)), 31px); line-height: 1.32; overflow-wrap: anywhere; }
+.inner h1 > span { display: block; }
+.art { position: relative; width: 100%; padding: calc(1.8 * var(--vh)) 0 calc(2.6 * var(--vh)); border: 3px solid var(--ink); border-radius: 8px; display: flex; justify-content: center; background: repeating-linear-gradient(115deg, #FFFFFF8C 0 5px, #FFFFFF00 5px 14px), var(--holo); background-size: auto, 260% 260%; background-position: 0 0, var(--sx, 50%) var(--sy, 50%); }
+.photo { display: block; width: calc(28 * var(--vh)); max-width: 78%; height: auto; aspect-ratio: 1; object-fit: cover; border: 6px solid var(--gold); border-radius: 50%; box-shadow: 0 0 0 3px var(--ink); background: #D5F7E7; }
+.stars { position: absolute; left: 50%; bottom: -13px; width: 124px; margin-left: -62px; }
+.text { min-height: 66px; padding-top: 10px; display: flex; align-items: center; font-size: 18px; line-height: 28px; text-wrap: balance; }
+.more, nav { position: relative; }
+.more .emoji { filter: drop-shadow(0 0 1px #8A5A00) drop-shadow(0 0 1px #8A5A00); }
+.more { height: 50px; padding: 0 26px; border-radius: 8px; background: var(--gold); color: var(--ink); font-style: italic; font-weight: 800; font-size: 18px; }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+nav a { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; background: #FFF; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+nav a[hidden] { display: none; }
+nav svg { width: 20px; height: 20px; flex: none; }
+
+.confetti { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.confetti i { position: absolute; top: -30px; width: 11px; height: 11px; border-radius: 50% 0; }
+@media (prefers-reduced-motion: reduce) { .pack, .rays div, .rays i { animation: none; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="rays" id="rays" aria-hidden="true"><div><i id="spin"></i></div></div>
+  <div class="glow" id="glow" aria-hidden="true"></div>
+
+  <section class="screen ask" id="ask">
+    <svg class="pack" id="pack" viewBox="0 0 240 330" aria-hidden="true">
+      <defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3DC"/><stop offset=".22" stop-color="#FFF6C2"/><stop offset=".42" stop-color="#8FEBC2"/><stop offset=".6" stop-color="#A6D8FF"/><stop offset=".8" stop-color="#D3B8FF"/><stop offset="1" stop-color="#FFE27A"/></linearGradient></defs>
+      <path d="M20 44H220V310 L220 310 L210 318 L200 310 L190 318 L180 310 L170 318 L160 310 L150 318 L140 310 L130 318 L120 310 L110 318 L100 310 L90 318 L80 310 L70 318 L60 310 L50 318 L40 310 L30 318 L20 310Z" fill="url(#foil)"/>
+      <path d="M20 120 220 44V96L20 172ZM20 190 220 114V126L20 202Z" fill="#FFF" opacity=".45"/>
+      <path d="M28 288v18M36 288v18M44 288v18M52 288v18M60 288v18M68 288v18M76 288v18M84 288v18M92 288v18M100 288v18M108 288v18M116 288v18M124 288v18M132 288v18M140 288v18M148 288v18M156 288v18M164 288v18M172 288v18M180 288v18M188 288v18M196 288v18M204 288v18M212 288v18" stroke="#053B30" stroke-opacity=".28" stroke-width="2"/>
+      <circle cx="120" cy="160" r="74" fill="#FFF" opacity=".75"/>
+      <g transform="translate(120 152) scale(.86)"><path d="M-42 12V34Q0 60 42 34V12Z" fill="#053B30"/><path d="M0-40 78 0 0 40-78 0Z" fill="#0A5242" stroke="#FFD24A" stroke-width="4" stroke-linejoin="round"/><path d="M0 0Q44 4 56 22V44" fill="none" stroke="#FFD24A" stroke-width="5" stroke-linecap="round"/><path d="M51 44H61L66 72H46Z" fill="#FFD24A"/></g>
+      <path d="M60.0 250.0L63.2 257.6L71.4 258.3L65.1 263.7L67.1 271.7L60.0 267.4L52.9 271.7L54.9 263.7L48.6 258.3L56.8 257.6ZM90.0 250.0L93.2 257.6L101.4 258.3L95.1 263.7L97.1 271.7L90.0 267.4L82.9 271.7L84.9 263.7L78.6 258.3L86.8 257.6ZM120.0 250.0L123.2 257.6L131.4 258.3L125.1 263.7L127.1 271.7L120.0 267.4L112.9 271.7L114.9 263.7L108.6 258.3L116.8 257.6ZM150.0 250.0L153.2 257.6L161.4 258.3L155.1 263.7L157.1 271.7L150.0 267.4L142.9 271.7L144.9 263.7L138.6 258.3L146.8 257.6ZM180.0 250.0L183.2 257.6L191.4 258.3L185.1 263.7L187.1 271.7L180.0 267.4L172.9 271.7L174.9 263.7L168.6 258.3L176.8 257.6Z" fill="#0A5242"/>
+      <g class="lid" id="lid"><path d="M20 14 L20 14 L30 6 L40 14 L50 6 L60 14 L70 6 L80 14 L90 6 L100 14 L110 6 L120 14 L130 6 L140 14 L150 6 L160 14 L170 6 L180 14 L190 6 L200 14 L210 6 L220 14V46H20Z" fill="url(#foil)"/><path d="M20 46H220" stroke="#053B30" stroke-width="2" stroke-dasharray="6 5"/><path d="M28 19v18M36 19v18M44 19v18M52 19v18M60 19v18M68 19v18M76 19v18M84 19v18M92 19v18M100 19v18M108 19v18M116 19v18M124 19v18M132 19v18M140 19v18M148 19v18M156 19v18M164 19v18M172 19v18M180 19v18M188 19v18M196 19v18M204 19v18M212 19v18" stroke="#053B30" stroke-opacity=".28" stroke-width="2"/></g>
+    </svg>
+    <h1>ขอชื่อเล่นหน่อยย</h1>
+    <form id="form" novalidate>
+      <input id="nickname" aria-label="ชื่อเล่น" aria-describedby="hint" autocomplete="nickname" maxlength="20" enterkeyhint="go" placeholder="ใส่ชื่อเล่นตรงนี้">
+      <button class="go" type="submit">Let's gooo</button>
+      <p class="hint" id="hint" role="status"></p>
+    </form>
+  </section>
+
+  <section class="screen wish" id="wish">
+    <div class="mover" id="mover">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="inner">
+            <h1 id="title" tabindex="-1" style="outline: none">สุขสันต์วันรับปริญญา <span><b id="name" style="font-weight: inherit"></b>! <span class="emoji">🎉</span></span></h1>
+            <div class="art">
+              <img class="photo" id="photo" alt="รูปของ Pume" width="640" height="640">
+              <svg class="stars" viewBox="0 0 130 26" aria-hidden="true"><rect width="130" height="26" rx="13" fill="#053B30"/><path d="M21.0 4.5L23.4 10.2L29.6 10.7L24.9 14.8L26.3 20.8L21.0 17.6L15.7 20.8L17.1 14.8L12.4 10.7L18.6 10.2ZM43.0 4.5L45.4 10.2L51.6 10.7L46.9 14.8L48.3 20.8L43.0 17.6L37.7 20.8L39.1 14.8L34.4 10.7L40.6 10.2ZM65.0 4.5L67.4 10.2L73.6 10.7L68.9 14.8L70.3 20.8L65.0 17.6L59.7 20.8L61.1 14.8L56.4 10.7L62.6 10.2ZM87.0 4.5L89.4 10.2L95.6 10.7L90.9 14.8L92.3 20.8L87.0 17.6L81.7 20.8L83.1 14.8L78.4 10.7L84.6 10.2ZM109.0 4.5L111.4 10.2L117.6 10.7L112.9 14.8L114.3 20.8L109.0 17.6L103.7 20.8L105.1 14.8L100.4 10.7L106.6 10.2Z" fill="#FFD24A"/></svg>
+            </div>
+            <p class="text" id="text" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="face back" aria-hidden="true"><svg viewBox="-90 -60 180 150"><path d="M-42 12V34Q0 60 42 34V12Z" fill="#053B30"/><path d="M0-40 78 0 0 40-78 0Z" fill="#0A5242" stroke="#FFD24A" stroke-width="4" stroke-linejoin="round"/><path d="M0 0Q44 4 56 22V44" fill="none" stroke="#FFD24A" stroke-width="5" stroke-linecap="round"/><path d="M51 44H61L66 72H46Z" fill="#FFD24A"/></svg></div>
+      </div>
+    </div>
+    <button class="more" id="more" type="button">ขอคำอวยพรอีก <span class="emoji">✨</span></button>
+    <nav id="links" aria-label="ช่องทางติดต่อ Pume">
+      <a data-link="instagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx=".3" cy="1.07" r="1.1"><stop offset=".05" stop-color="#FFD600"/><stop offset=".4" stop-color="#FF7A00"/><stop offset=".6" stop-color="#FF0069"/><stop offset="1" stop-color="#D300C5"/></radialGradient></defs><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="url(#ig)"/></svg>Instagram</a>
+      <a data-link="facebook" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg>Facebook</a>
+      <a data-link="line" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#06C755"/></svg>LINE</a>
+    </nav>
+  </section>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+</main>
+
+<script>
+/* ---------- Edit these ---------- */
+// A button only shows once its link is filled in.
+const LINKS = {
+  instagram: 'https://www.instagram.com/p.u_m_3',
+  facebook: '',
+  line: ''
+};
+const PHOTOS = ['images/photo-1.jpg', 'images/photo-2.jpg', 'images/photo-3.jpg', 'images/photo-4.jpg'];
+const WISHES = [
+  'สุขกาย สบายดี ตลอดไปค่าบ',
+  'ขอให้ชีวิตราบรื่นๆๆๆๆๆ',
+  'ยินดีด้วย ในที่สุด!!!!',
+  'อย่าลืมกันน้าาา',
+  'ขอให้พบรักที่ดีจ้า',
+  'เจองาน เจอเพื่อน เจอหัวหน้าดีๆคับ',
+  'ร่ำๆรวยๆ เงินทองไหลมาเทมาสาธุ',
+  'ลำบากอะไรอยู่ขอให้ผ่านพ้นไปได้ด้วยดี',
+  'สู้ๆกับชีวิตวัยทำงานค้าบ',
+  'มีความสุขมากๆนะ ไว้เจอกันใหม่',
+  'อดทน อดกลั้น ขยัน ซื่อสัตย์!!',
+  'อย่ายอมแพ้ สู้ต่อคับ!'
+];
+/* -------------------------------- */
+
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const play = (el, frames, options) => el.animate(frames, { fill: 'both', ...options });
+
+// Goes through every item in random order before any repeats
+function deck(items) {
+  let left = [], last;
+  return () => {
+    if (!left.length) {
+      left = items.slice();
+      for (let i = left.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [left[i], left[j]] = [left[j], left[i]]; }
+      if (left.length > 1 && left[left.length - 1] === last) left.unshift(left.pop());
+    }
+    return (last = left.pop());
+  };
+}
+const nextPhoto = deck(PHOTOS), nextWish = deck(WISHES);
+const cache = PHOTOS.map((src) => { const image = new Image(); image.src = src; return image; });
+function deal() { $('photo').src = nextPhoto(); $('text').textContent = nextWish(); }
+deal();
+
+for (const a of document.querySelectorAll('[data-link]')) {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.hidden = false; }
+}
+
+function confetti() {
+  const colours = ['#FFD24A', '#FFB3DC', '#A4F2CF', '#A6D8FF'], box = $('confetti'), fall = box.clientHeight + 70;
+  for (let i = 0; i < 34; i++) {
+    const bit = document.createElement('i');
+    bit.style.left = Math.random() * 100 + '%';
+    bit.style.background = colours[i % 4];
+    box.append(bit);
+    bit.animate([{ transform: 'none' }, { transform: `translate(${Math.random() * 80 - 40}px, ${fall}px) rotate(${360 + Math.random() * 540}deg)` }],
+      { duration: 2000 + Math.random() * 1600, delay: Math.random() * 700, easing: 'cubic-bezier(.25,.5,.6,1)', fill: 'both' }).onfinish = () => bit.remove();
+  }
+}
+
+// Spins the rays up fast, then lets them settle back to their slow turn
+function whirl() {
+  const turn = $('spin').getAnimations()[0], start = performance.now(), length = 2400;
+  if (!turn) return;
+  (function step(now) {
+    const part = Math.min(1, Math.max(0, (now - start) / length));
+    turn.playbackRate = 1 + 11 * Math.sin(Math.PI * Math.sqrt(part)) ** 2;
+    if (part < 1) requestAnimationFrame(step); else turn.playbackRate = 1;
+  })(start);
+}
+
+let busy = true; // the card ignores taps until it has landed
+async function open(name) {
+  $('name').textContent = name;
+  $('nickname').blur();
+  const stage = $('stage'), ask = $('ask'), pack = $('pack'), mover = $('mover'), card = $('card');
+  const rest = [$('more'), $('links')];
+  if (calm) { stage.classList.add('is-open', 'is-done'); scrollTo(0, 0); $('title').focus({ preventScroll: true }); busy = false; return; }
+
+  // 1. The form steps aside and the pack gathers itself
+  scrollTo({ top: 0, behavior: 'smooth' });
+  const from = getComputedStyle(pack).transform;
+  pack.style.animation = 'none';
+  const spot = mover.getBoundingClientRect(), box = pack.getBoundingClientRect(), tall = pack.clientHeight || box.height;
+  [ask.querySelector('h1'), $('form')].forEach((el, i) => play(el, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(36px)' }], { duration: 320, delay: i * 50, easing: 'ease-in' }));
+  play(pack, [{ transform: from }, { transform: 'rotate(0deg) scale(.94)', offset: .45 }, { transform: 'rotate(-3deg) scale(.96)', offset: .6 }, { transform: 'rotate(3deg) scale(.98)', offset: .75 }, { transform: 'rotate(-2deg) scale(1.01)', offset: .88 }, { transform: 'rotate(0deg) scale(1.03)' }], { duration: 560, easing: 'ease-in-out' });
+
+  // 2. Line the card up behind the pack, measured from where each really sits
+  const x = box.left + box.width / 2 - (spot.left + spot.width / 2);
+  const y = box.top + box.height / 2 + tall * .04 - (spot.top + spot.height / 2);
+  const size = Math.min(tall * (186 / 330) / spot.width, tall * (236 / 330) / spot.height);
+  const at = (dy, scale) => `translate(${x}px, ${y + dy}px) scale(${scale})`;
+  mover.style.transform = at(0, size);
+  card.style.transform = 'rotateY(180deg)';
+  rest.forEach((el) => { el.style.opacity = 0; });
+  const glow = $('glow'), area = stage.getBoundingClientRect();
+  glow.style.left = box.left + box.width / 2 - area.left + 'px';
+  glow.style.top = box.top + box.height * .2 - area.top + 'px';
+  await Promise.all([wait(520), cache.find((image) => image.src === $('photo').src)?.decode().catch(() => {})]);
+  stage.classList.add('is-open');
+
+  // 3. Tear, with light spilling out
+  play($('lid'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(14px, -16px) rotate(9deg)', opacity: 1, offset: .25 }, { transform: 'translate(120px, -150px) rotate(64deg)', opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.4,0,.6,1)' });
+  play(glow, [{ opacity: 0, transform: 'scale(.2)' }, { opacity: .95, transform: 'scale(.9)', offset: .35 }, { opacity: 0, transform: 'scale(1.7)' }], { duration: 1300, easing: 'ease-out' });
+  $('rays').animate([{ transform: 'none', opacity: .6 }, { transform: 'scale(1.3)', opacity: 1, offset: .35 }, { transform: 'none', opacity: .6 }], { duration: 2400, easing: 'ease-in-out' });
+  whirl();
+  await wait(200);
+
+  // 4. The card rises, then grows into place as the pack drops and the card turns over
+  const rise = -tall * .4;
+  play(mover, [
+    { transform: at(0, size), easing: 'cubic-bezier(.3,0,.3,1)' },
+    { transform: at(rise, size * 1.04), offset: .4, easing: 'cubic-bezier(.45,0,.15,1)' },
+    { transform: 'translate(0px, 0px) scale(1)' }
+  ], { duration: 1500 });
+  play(pack, [{ transform: 'rotate(0deg) scale(1.03)', opacity: 1 }, { transform: 'translateY(115vh) rotate(10deg) scale(.96)', opacity: 1 }], { duration: 760, delay: 520, easing: 'cubic-bezier(.5,0,.9,.6)' });
+  play(card, [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 950, delay: 720, easing: 'cubic-bezier(.4,0,.2,1.12)' });
+  await wait(1250);
+  confetti();
+  rest.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: i * 110, easing: 'cubic-bezier(.2,.8,.3,1)' }));
+  await wait(620);
+
+  // 5. Hand over to plain styles so the card can tilt and flip
+  stage.classList.add('is-done');
+  mover.style.transform = card.style.transform = '';
+  rest.forEach((el) => { el.style.opacity = ''; });
+  [mover, card, ...rest].forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
+  $('title').focus({ preventScroll: true });
+  busy = false;
+}
+
+let opening = false;
+$('nickname').addEventListener('input', () => { $('hint').textContent = ''; });
+$('form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const name = $('nickname').value.trim();
+  if (!name) { $('hint').textContent = 'ใส่ชื่อเล่นก่อนนะ'; $('nickname').focus(); return; }
+  if (opening) return;
+  opening = true;
+  open(name);
+});
+
+function pose(rx, ry, speed) {
+  const card = $('card');
+  card.style.transition = speed;
+  card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+  card.style.setProperty('--sx', 50 + ry * 5 + '%');
+  card.style.setProperty('--sy', 50 + rx * 5 + '%');
+}
+$('more').addEventListener('click', async () => {
+  if (busy) return;
+  if (calm) { deal(); return; }
+  busy = true;
+  pose(0, 0, 'none');
+  whirl();
+  const turn = $('card').animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-360deg)' }], { duration: 850, easing: 'cubic-bezier(.4,.1,.2,1.08)' });
+  await wait(250); // the back is showing
+  deal();
+  await turn.finished;
+  busy = false;
+});
+$('mover').addEventListener('pointermove', (event) => {
+  if (busy || calm) return;
+  const r = $('mover').getBoundingClientRect();
+  pose((.5 - (event.clientY - r.top) / r.height) * 12, ((event.clientX - r.left) / r.width - .5) * 16, 'transform .12s linear');
+});
+for (const type of ['pointerleave', 'pointercancel', 'pointerup']) {
+  $('mover').addEventListener(type, () => { if (!busy && !calm) pose(0, 0, 'transform .6s cubic-bezier(.2,.8,.3,1)'); });
+}
+</script>
+</body>
+</html>
