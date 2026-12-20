@@ -32,6 +32,12 @@ button { border: 0; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid #FFF; outline-offset: 3px; }
 .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; font-weight: 400; }
 
+/* iPhone only: a see-through label that takes the tap, because only a real tap on a switch ticks */
+.tap { position: relative; display: inline-grid; }
+.go-tap { display: grid; }
+.tap label { position: absolute; inset: 0; z-index: 1; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tap input { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+
 /* One stage holds both screens, so the background never cuts */
 .stage {
   position: relative; isolation: isolate; overflow: hidden;
@@ -85,11 +91,19 @@ input::placeholder { color: #5B7A72; opacity: 1; }
 .stars { position: absolute; left: 50%; bottom: -13px; width: 124px; margin-left: -62px; }
 .text { min-height: 66px; padding-top: 10px; display: flex; align-items: center; font-size: 18px; line-height: 28px; text-wrap: balance; }
 .more, nav { position: relative; }
+.tap .more { width: 100%; }
 .more .emoji { filter: drop-shadow(0 0 1px #8A5A00) drop-shadow(0 0 1px #8A5A00); }
 .more { height: 50px; padding: 0 26px; border-radius: 8px; background: var(--gold); color: var(--ink); font-style: italic; font-weight: 800; font-size: 18px; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 nav a { min-height: 44px; padding: 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; background: #FFF; color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; }
 nav a[hidden] { display: none; }
+.line { min-height: 44px; padding: 0 5px 0 12px; display: inline-flex; align-items: center; gap: 7px; border-radius: 8px; background: #FFF; color: var(--ink); font-size: 14px; font-weight: 600; }
+.line b { font-weight: inherit; -webkit-user-select: text; user-select: text; }
+.copy { min-width: 112px; height: 34px; margin-left: 4px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-radius: 5px; background: var(--gold); transition: background .2s, color .2s; }
+.copy svg { width: 16px; height: 16px; }
+.copy .i-done, .copied .i-copy { display: none; }
+.copied .i-done { display: block; }
+.copied .copy { background: #067A38; color: #FFF; }
 nav svg { width: 20px; height: 20px; flex: none; }
 
 .confetti { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
@@ -141,7 +155,15 @@ nav svg { width: 20px; height: 20px; flex: none; }
     <nav id="links" aria-label="ช่องทางติดต่อ Pume">
       <a data-link="instagram" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig" cx=".3" cy="1.07" r="1.1"><stop offset=".05" stop-color="#FFD600"/><stop offset=".4" stop-color="#FF7A00"/><stop offset=".6" stop-color="#FF0069"/><stop offset="1" stop-color="#D300C5"/></radialGradient></defs><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" fill="url(#ig)"/></svg>Instagram</a>
       <a data-link="facebook" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z" fill="#0866FF"/></svg>Facebook</a>
-      <a data-link="line" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#06C755"/></svg>LINE</a>
+      <button class="line" id="line" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" fill="#06C755"/></svg>
+        <span>LINE: <b id="line-id"></b></span>
+        <span class="copy" id="copy">
+          <svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg>
+          <svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.5 5.5L20 7"/></svg>
+          <span id="copy-text" role="status">คัดลอกไอดี</span>
+        </span>
+      </button>
     </nav>
   </section>
   <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -151,10 +173,10 @@ nav svg { width: 20px; height: 20px; flex: none; }
 /* ---------- Edit these ---------- */
 // A button only shows once its link is filled in.
 const LINKS = {
-  instagram: 'https://www.instagram.com/p.u_m_3',
-  facebook: '',
-  line: ''
+  instagram: 'https://www.instagram.com/p.u_m_3/',
+  facebook: 'https://www.facebook.com/SupawatKhoon'
 };
+const LINE_ID = 'quartze1248'; // tapping the LINE button copies this
 const PHOTOS = ['images/photo-1.jpg', 'images/photo-2.jpg', 'images/photo-3.jpg', 'images/photo-4.jpg'];
 const WISHES = [
   'สุขกาย สบายดี ตลอดไปค่าบ',
@@ -177,6 +199,19 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const play = (el, frames, options) => el.animate(frames, { fill: 'both', ...options });
 
+// Haptics. Android: vibration patterns in ms (buzz, pause, buzz...). iPhone has no vibration API, see below.
+function buzz(...pattern) { try { navigator.vibrate?.(pattern); } catch {} }
+if (!navigator.vibrate && 'switch' in HTMLInputElement.prototype) {
+  for (const button of document.querySelectorAll('.go, .more, .line')) {
+    const wrap = document.createElement('span'), label = document.createElement('label'), toggle = document.createElement('input');
+    wrap.className = button.classList.contains('go') ? 'tap go-tap' : 'tap';
+    toggle.type = 'checkbox'; toggle.setAttribute('switch', ''); toggle.tabIndex = -1;
+    label.setAttribute('aria-hidden', 'true'); // screen readers and keyboards still use the button itself
+    button.replaceWith(wrap); label.append(toggle); wrap.append(button, label);
+    toggle.addEventListener('change', () => button.click());
+  }
+}
+
 // Goes through every item in random order before any repeats
 function deck(items) {
   let left = [], last;
@@ -196,8 +231,30 @@ deal();
 
 for (const a of document.querySelectorAll('[data-link]')) {
   const url = LINKS[a.dataset.link];
-  if (url) { a.href = url; a.hidden = false; }
+  if (url) { a.href = url; a.hidden = false; a.addEventListener('click', () => buzz(12)); }
 }
+
+$('line-id').textContent = LINE_ID;
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  // Older phones and in-app browsers
+  const box = document.createElement('textarea');
+  box.value = text; box.readOnly = true; box.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
+  document.body.append(box); box.select(); box.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  box.remove();
+  return ok;
+}
+let copyTimer;
+$('line').addEventListener('click', async () => {
+  const ok = await copyText(LINE_ID);
+  buzz(...(ok ? [12, 60, 22] : [30, 50, 30]));
+  $('line').classList.toggle('copied', ok);
+  $('copy-text').textContent = ok ? 'คัดลอกแล้ว!' : 'กดค้างที่ไอดี';
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { $('line').classList.remove('copied'); $('copy-text').textContent = 'คัดลอกไอดี'; }, 2500);
+});
 
 function confetti() {
   const colours = ['#FFD24A', '#FFB3DC', '#A4F2CF', '#A6D8FF'], box = $('confetti'), fall = box.clientHeight + 70;
@@ -227,9 +284,10 @@ async function open(name) {
   $('name').textContent = name;
   $('nickname').blur();
   const stage = $('stage'), ask = $('ask'), pack = $('pack'), mover = $('mover'), card = $('card');
-  const rest = [$('more'), $('links')];
+  const rest = [$('more').closest('.tap') || $('more'), $('links')];
   if (calm) { stage.classList.add('is-open', 'is-done'); scrollTo(0, 0); $('title').focus({ preventScroll: true }); busy = false; return; }
 
+  buzz(14, 190, 10, 60, 10, 60, 14); // the pack rattling
   // 1. The form steps aside and the pack gathers itself
   scrollTo({ top: 0, behavior: 'smooth' });
   const from = getComputedStyle(pack).transform;
@@ -253,6 +311,7 @@ async function open(name) {
   stage.classList.add('is-open');
 
   // 3. Tear, with light spilling out
+  buzz(45);
   play($('lid'), [{ transform: 'none', opacity: 1 }, { transform: 'translate(14px, -16px) rotate(9deg)', opacity: 1, offset: .25 }, { transform: 'translate(120px, -150px) rotate(64deg)', opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.4,0,.6,1)' });
   play(glow, [{ opacity: 0, transform: 'scale(.2)' }, { opacity: .95, transform: 'scale(.9)', offset: .35 }, { opacity: 0, transform: 'scale(1.7)' }], { duration: 1300, easing: 'ease-out' });
   $('rays').animate([{ transform: 'none', opacity: .6 }, { transform: 'scale(1.3)', opacity: 1, offset: .35 }, { transform: 'none', opacity: .6 }], { duration: 2400, easing: 'ease-in-out' });
@@ -270,6 +329,7 @@ async function open(name) {
   play(card, [{ transform: 'rotateY(180deg)' }, { transform: 'rotateY(0deg)' }], { duration: 950, delay: 720, easing: 'cubic-bezier(.4,0,.2,1.12)' });
   await wait(1250);
   confetti();
+  buzz(20, 50, 35);
   rest.forEach((el, i) => play(el, [{ opacity: 0, transform: 'translateY(22px)' }, { opacity: 1, transform: 'none' }], { duration: 460, delay: i * 110, easing: 'cubic-bezier(.2,.8,.3,1)' }));
   await wait(620);
 
@@ -287,7 +347,7 @@ $('nickname').addEventListener('input', () => { $('hint').textContent = ''; });
 $('form').addEventListener('submit', (event) => {
   event.preventDefault();
   const name = $('nickname').value.trim();
-  if (!name) { $('hint').textContent = 'ใส่ชื่อเล่นก่อนนะ'; $('nickname').focus(); return; }
+  if (!name) { $('hint').textContent = 'ใส่ชื่อเล่นก่อนนะ'; buzz(30, 60, 30); $('nickname').focus(); return; }
   if (opening) return;
   opening = true;
   open(name);
@@ -302,6 +362,7 @@ function pose(rx, ry, speed) {
 }
 $('more').addEventListener('click', async () => {
   if (busy) return;
+  buzz(14, 230, 18); // tap, then the card turning over
   if (calm) { deal(); return; }
   busy = true;
   pose(0, 0, 'none');
